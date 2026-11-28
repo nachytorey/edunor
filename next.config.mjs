@@ -22,6 +22,8 @@ const nextConfig = {
       { source: "/v2/modelos", destination: "/modelos", permanent: true },
       { source: "/v2/modelos/:slug", destination: "/modelos/:slug", permanent: true },
       { source: "/v2/:categoria(embarcaciones|polaris|generac)", destination: "/:categoria", permanent: true },
+      /* Sitio viejo en PHP: Google y links compartidos todavía apuntan a /web-nuevo/home.php y demás páginas. */
+      { source: "/web-nuevo/:path*", destination: "/", permanent: true },
     ]
   },
   async headers() {
