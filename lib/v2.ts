@@ -58,7 +58,7 @@ export const categories: { slug: CategorySlug; label: string; title: string; int
     label: "Generac",
     title: "Generadores GENERAC",
     intro: "Representantes oficiales de GENERAC. Portátiles, residenciales que arrancan solos cuando se corta la luz e industriales. Te asesoramos y lo instalamos.",
-    image: { src: "/palatine/generac/residencial-casa.jpg", alt: "Generador GENERAC Guardian instalado junto a una casa, al anochecer" },
+    image: { src: "/palatine/generac/residencial-tormenta.jpg", alt: "Generador GENERAC Guardian instalado en el jardín de una casa, con cielo de tormenta" },
   },
 ]
 export const getCategory = (slug: string) => categories.find((c) => c.slug === slug)
@@ -79,7 +79,7 @@ export const generacBanner = {
 /** Fotos oficiales de generac.com (recortadas sin los textos en inglés; la industrial es el render del SD300 sobre fondo). */
 export const generacLines = [
   { slug: "portatiles", name: "Portátiles", text: "Para el campo, la obra o el fin de semana. Livianos y listos para usar.", src: "/palatine/generac/portatil-casa-rodante.jpg", alt: "Generador portátil GENERAC GP3300i junto a una casa rodante" },
-  { slug: "residenciales", name: "Residenciales", text: "Guardian y Protector: se instalan fijos y arrancan solos cuando se corta la luz.", src: "/palatine/generac/residencial-casa.jpg", alt: "Generador GENERAC Guardian instalado junto a una casa" },
+  { slug: "residenciales", name: "Residenciales", text: "Guardian y Protector: se instalan fijos y arrancan solos cuando se corta la luz.", src: "/palatine/generac/residencial-guardian.jpg", alt: "Generador GENERAC Guardian de 20 kW instalado junto a una casa, entre flores" },
   { slug: "industriales", name: "Industriales", text: "Alta potencia para comercios, industrias y edificios.", src: "/palatine/generac/industrial-sd.jpg", alt: "Generador industrial diésel GENERAC" },
 ]
 
