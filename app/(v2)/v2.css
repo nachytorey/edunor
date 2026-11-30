@@ -429,6 +429,9 @@ html:has(.v2) { font-size: 110%; }
 }
 
 /* ── Índice de modelos ── */
+.v2-brand + .v2-brand { margin-top: clamp(40px, 6vw, 72px); }
+.v2-brand__head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 clamp(16px, 2.4vw, 24px); padding-bottom: 10px; border-bottom: 1px solid var(--v2-line); font-style: italic; font-weight: 900; text-transform: uppercase; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.1; }
+.v2-brand__head span { font-family: var(--f-sans); font-style: normal; font-stretch: var(--w-label); font-weight: 600; letter-spacing: 0.06em; font-size: 0.8rem; color: var(--v2-soft); }
 .v2-models-line + .v2-models-line { margin-top: clamp(56px, 8vw, 96px); }
 
 /* ── Ficha de modelo ──

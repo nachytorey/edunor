@@ -184,3 +184,13 @@ export const publicidad: AdPiece[] = ((driveCatalog as DriveCatalog).publicidad 
     cta: model ? "ver ficha" : "consultar",
   }
 })
+
+/**
+ * Agrupa por marca (la carpeta de marca en Drive) y respeta el orden de la lista dentro de cada grupo.
+ * Las marcas salen en el orden en que aparece su primer modelo; los modelos sin marca van al final.
+ */
+export function groupByBrand(list: CatalogProduct[]): { brand: string | null; list: CatalogProduct[] }[] {
+  const groups = new Map<string | null, CatalogProduct[]>()
+  for (const p of list) groups.set(p.brand, [...(groups.get(p.brand) ?? []), p])
+  return [...groups].map(([brand, list]) => ({ brand, list })).sort((a, b) => Number(a.brand === null) - Number(b.brand === null))
+}
