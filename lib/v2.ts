@@ -64,18 +64,6 @@ export const categories: { slug: CategorySlug; label: string; title: string; int
 export const getCategory = (slug: string) => categories.find((c) => c.slug === slug)
 
 /** Líneas de generadores (la web anterior no tenía fichas técnicas: solo nombre, foto y consulta). */
-/**
- * Foto de arriba de /generac: un barrio cerrado real de Canning, visto desde el avión.
- * Wikimedia Commons, CC BY 2.0: la licencia pide el crédito, que va debajo de la foto.
- */
-export const generacBanner = {
-  src: "/palatine/generac/barrio-canning.jpg",
-  alt: "Vista aérea de un barrio cerrado en Canning, con casas, piletas y mucho verde",
-  title: "Que el próximo corte de luz no se note en tu casa",
-  text: "Instalamos generadores GENERAC Guardian en casas de Canning y toda la zona sur: arrancan solos a los segundos de cortarse la luz y se apagan cuando vuelve.",
-  credit: { label: "Foto: Alex Steffler, CC BY 2.0", href: "https://commons.wikimedia.org/wiki/File:Gated_community_near_Ezeiza.jpg" },
-}
-
 /** Fotos oficiales de generac.com (recortadas sin los textos en inglés; la industrial es el render del SD300 sobre fondo). */
 export const generacLines = [
   { slug: "portatiles", name: "Portátiles", text: "Para el campo, la obra o el fin de semana. Livianos y listos para usar.", src: "/palatine/generac/portatil-casa-rodante.jpg", alt: "Generador portátil GENERAC GP3300i junto a una casa rodante" },
