@@ -20,6 +20,8 @@ export type CatalogProduct = {
   slug: string
   name: string
   category: Category
+  /** Marca: la carpeta de Drive entre la categoría y el modelo (LANCHAS/CATALOGO/<marca>/<modelo>). */
+  brand: string | null
   /** Subtítulo corto: "Lancha open", "Cuatriciclo", etc. */
   kind: string
   description: string | null
@@ -42,6 +44,7 @@ type DriveCatalog = {
     slug: string
     name: string
     category: string
+    brand?: string | null
     description: string | null
   })[]
   /** Piezas de la carpeta PUBLICIDAD de Drive: videos e imágenes para la portada, no modelos. */
@@ -85,6 +88,7 @@ function fromDrive(c: DriveCatalog): CatalogProduct[] {
         slug: p.slug,
         name: p.name,
         category,
+        brand: p.brand ?? null,
         kind: KIND[category],
         description: p.description,
         images: toImages(p),
@@ -105,6 +109,7 @@ function fromDemo(): CatalogProduct[] {
     slug: p.slug,
     name: p.name,
     category: p.world === "agua" ? "lanchas" : "cuatriciclos",
+    brand: null,
     kind: p.kind,
     description: p.line,
     images: [p, ...list.filter((o) => o.world === p.world && o.slug !== p.slug)].map((o) => ({ src: o.image, alt: o.alt })),

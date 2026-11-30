@@ -8,10 +8,12 @@
  *      el nombre de la carpeta. Si una carpeta tiene imágenes sueltas y ninguna
  *      subcarpeta con imágenes, cada imagen es un producto (nombre = nombre del archivo).
  *   3. Deduce la categoría (lanchas / cuatriciclos) por el nombre de la carpeta o de
- *      cualquiera de sus carpetas madre. Estructura actual de Drive:
- *        CANESTRARI/LANCHAS/CATALOGO/<modelo>/…  → lanchas
- *        CANESTRARI/LANCHAS/PUBLICIDAD/<pieza>/… → publicidad (no son modelos)
- *        CANESTRARI/CUATRI/<modelo>/…            → cuatriciclos
+ *      cualquiera de sus carpetas madre. Estructura de Drive:
+ *        CANESTRARI/LANCHAS/CATALOGO/<marca>/<modelo>/…  → lanchas
+ *        CANESTRARI/LANCHAS/PUBLICIDAD/<pieza>/…         → publicidad (no son modelos)
+ *        CANESTRARI/CUATRI/<marca>/<modelo>/…            → cuatriciclos
+ *      La carpeta de marca es opcional: un modelo colgado directo de la categoría también vale
+ *      (queda sin marca). La marca es la carpeta madre del modelo cuando no es de categoría.
  *      Una carpeta llamada PUBLICIDAD (o Promo, Marketing, Landing, Redes) no genera modelos:
  *      sus videos e imágenes son piezas para la portada. Cada subcarpeta es una pieza
  *      (nombre = carpeta); cada archivo suelto, una pieza más. Se bajan a public/publicidad/<pieza>/
@@ -152,6 +154,22 @@ export const isAdFolder = (name) =>
       .trim(),
   )
 
+/** "CANESTRARI" → "Canestrari"; un nombre que ya trae minúsculas ("Sea-Doo") queda como está. */
+export function brandName(raw) {
+  const name = raw.replace(/\s+/g, " ").trim()
+  return name === name.toUpperCase() ? prettyName(name.toLowerCase()) : name
+}
+
+/**
+ * Marca de un modelo: su carpeta madre, si no es la raíz, ni una carpeta de categoría
+ * (LANCHAS, CATALOGO, CUATRI…) ni de publicidad. trail = carpetas desde la raíz hasta la madre.
+ */
+export function brandOf(trail) {
+  if (trail.length < 2) return null
+  const parent = trail[trail.length - 1]
+  return isCategoryFolder(parent) || isAdFolder(parent) ? null : brandName(parent)
+}
+
 /** Las fotos que se llaman "portada" (portada.jpg, Portada 2.png…) van primero: son la tapa del modelo. */
 export const isCover = (name) => /portada/i.test(name)
 export function byCoverThenName(a, b) {
@@ -178,6 +196,7 @@ export function buildProducts(tree, trail = []) {
       name: prettyName(tree.name),
       folderId: tree.id,
       category: categorize(here),
+      brand: brandOf(trail),
       images,
       videos,
       descriptionFileId: descFile?.id,
@@ -185,7 +204,7 @@ export function buildProducts(tree, trail = []) {
   } else if (images.length) {
     // Fotos sueltas en la raíz o en una carpeta de categoría: cada una es un modelo.
     for (const img of images) {
-      products.push({ name: prettyName(img.name), folderId: tree.id, category: categorize([...here, img.name]), images: [img], videos: [] })
+      products.push({ name: prettyName(img.name), folderId: tree.id, category: categorize([...here, img.name]), brand: brandOf(here), images: [img], videos: [] })
     }
   }
   return [...products, ...childProducts]
@@ -473,7 +492,7 @@ export async function sync({ env = process.env, dryRun = false, log = console.lo
   assignSlugs(ads, "pieza")
 
   if (dryRun) {
-    for (const p of found) log(`   [${p.category}] ${p.name} — ${p.images.length} fotos, ${p.videos.length} videos`)
+    for (const p of found) log(`   [${p.category}${p.brand ? ` · ${p.brand}` : ""}] ${p.name} — ${p.images.length} fotos, ${p.videos.length} videos`)
     for (const p of ads) log(`   [publicidad · ${p.category}] ${p.name} — ${p.images.length} fotos, ${p.videos.length} videos`)
     return { products: found, publicidad: ads, written: false }
   }
@@ -567,7 +586,7 @@ export async function sync({ env = process.env, dryRun = false, log = console.lo
       }
     }
     description ??= localDescriptions.get(p.slug) ?? null
-    products.push({ slug: p.slug, name: p.name, category: p.category, folderId: p.folderId, description, images, videos })
+    products.push({ slug: p.slug, name: p.name, category: p.category, brand: p.brand ?? null, folderId: p.folderId, description, images, videos })
   }
 
   const publicidad = []
