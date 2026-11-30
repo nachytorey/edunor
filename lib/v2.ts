@@ -58,28 +58,16 @@ export const categories: { slug: CategorySlug; label: string; title: string; int
     label: "Generac",
     title: "Generadores GENERAC",
     intro: "Representantes oficiales de GENERAC. Portátiles, residenciales que arrancan solos cuando se corta la luz e industriales. Te asesoramos y lo instalamos.",
-    image: { src: "/palatine/generac/residencial-casa.jpg", alt: "Generador GENERAC Guardian instalado junto a una casa, al anochecer" },
+    image: { src: "/palatine/generac/residencial-tormenta.jpg", alt: "Generador GENERAC Guardian instalado en el jardín de una casa, con cielo de tormenta" },
   },
 ]
 export const getCategory = (slug: string) => categories.find((c) => c.slug === slug)
 
 /** Líneas de generadores (la web anterior no tenía fichas técnicas: solo nombre, foto y consulta). */
-/**
- * Foto de arriba de /generac: un barrio cerrado real de Canning, visto desde el avión.
- * Wikimedia Commons, CC BY 2.0: la licencia pide el crédito, que va debajo de la foto.
- */
-export const generacBanner = {
-  src: "/palatine/generac/barrio-canning.jpg",
-  alt: "Vista aérea de un barrio cerrado en Canning, con casas, piletas y mucho verde",
-  title: "Que el próximo corte de luz no se note en tu casa",
-  text: "Instalamos generadores GENERAC Guardian en casas de Canning y toda la zona sur: arrancan solos a los segundos de cortarse la luz y se apagan cuando vuelve.",
-  credit: { label: "Foto: Alex Steffler, CC BY 2.0", href: "https://commons.wikimedia.org/wiki/File:Gated_community_near_Ezeiza.jpg" },
-}
-
 /** Fotos oficiales de generac.com (recortadas sin los textos en inglés; la industrial es el render del SD300 sobre fondo). */
 export const generacLines = [
   { slug: "portatiles", name: "Portátiles", text: "Para el campo, la obra o el fin de semana. Livianos y listos para usar.", src: "/palatine/generac/portatil-casa-rodante.jpg", alt: "Generador portátil GENERAC GP3300i junto a una casa rodante" },
-  { slug: "residenciales", name: "Residenciales", text: "Guardian y Protector: se instalan fijos y arrancan solos cuando se corta la luz.", src: "/palatine/generac/residencial-casa.jpg", alt: "Generador GENERAC Guardian instalado junto a una casa" },
+  { slug: "residenciales", name: "Residenciales", text: "Guardian y Protector: se instalan fijos y arrancan solos cuando se corta la luz.", src: "/palatine/generac/residencial-guardian.jpg", alt: "Generador GENERAC Guardian de 20 kW instalado junto a una casa, entre flores" },
   { slug: "industriales", name: "Industriales", text: "Alta potencia para comercios, industrias y edificios.", src: "/palatine/generac/industrial-sd.jpg", alt: "Generador industrial diésel GENERAC" },
 ]
 

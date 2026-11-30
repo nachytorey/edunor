@@ -126,23 +126,16 @@ export const catalogSyncedAt = (driveCatalog as DriveCatalog).syncedAt
  * Ranking de mejor a menor: el número del modelo es el tamaño del casco (348 > 285 > … > 168),
  * así que la lancha más grande y de gama más alta va primero. Las variantes del mismo casco
  * (DF / FB, Cuddy / Crossover) quedan juntas, en orden alfabético. Los modelos sin número
- * van al final, también por nombre. Para forzar otro orden, editá RANK_OVERRIDE.
+ * van al final, también por nombre. Sin excepciones: la lista queda en el mismo orden que la carpeta de Drive
+ * (de 348 a 168). Las fotos destacadas del hero se eligen aparte, en lib/v2.ts (HERO_PICKS).
  */
-const RANK_OVERRIDE: Record<string, number> = {
-  // Abre el carrusel de modelos de la portada (pedido de Edunor).
-  "245-df": 1000,
-  // Segunda: es la que tiene la portada más linda.
-  "285-fb": 999,
-}
 const hullSize = (name: string) => Number(name.match(/\d{2,4}/)?.[0] ?? 0)
 /** Prioridad comercial de Edunor: primero lanchas, después cuatriciclos/UTV. */
 const CATEGORY_PRIORITY: Record<Category, number> = { lanchas: 0, cuatriciclos: 1 }
 export function byQuality(a: CatalogProduct, b: CatalogProduct) {
   const byType = CATEGORY_PRIORITY[a.category] - CATEGORY_PRIORITY[b.category]
   if (byType) return byType
-  const ra = RANK_OVERRIDE[a.slug] ?? hullSize(a.name)
-  const rb = RANK_OVERRIDE[b.slug] ?? hullSize(b.name)
-  return rb - ra || a.name.localeCompare(b.name, "es", { numeric: true })
+  return hullSize(b.name) - hullSize(a.name) || a.name.localeCompare(b.name, "es", { numeric: true })
 }
 
 /**
