@@ -7,9 +7,10 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { SectionTitle } from "@/components/v2/chrome"
 import { cuatriciclos, lanchas, type CatalogProduct } from "@/lib/catalog"
-import { imageDims } from "@/lib/image-dims"
+import { imageDims, imageSrcSet } from "@/lib/image-dims"
+import { ModelGrid } from "@/components/v2/model-grid"
 import { shareMeta, whatsappLink } from "@/lib/site"
-import { categories, generacLines, getCategory, v2Ficha } from "@/lib/v2"
+import { categories, generacBanner, generacLines, getCategory } from "@/lib/v2"
 
 type Props = { params: Promise<{ categoria: string }> }
 
@@ -48,50 +49,59 @@ export default async function V2CategoryPage({ params }: Props) {
         <p>{cat.intro}</p>
       </header>
 
-      <ul className="v2-grid">
-        {cat.slug === "generac"
-          ? generacLines.map((g) => (
-              <li key={g.slug} className="v2-card">
-                <a href={whatsappLink(`Hola Edunor! Quiero consultar por generadores GENERAC ${g.name.toLowerCase()}.`)} target="_blank" rel="noreferrer">
-                  <span className="v2-card__photo">
-                    <img src={g.src} alt={`Generador GENERAC ${g.name.toLowerCase()}`} loading="lazy" decoding="async" {...imageDims(g.src)} />
-                  </span>
-                  <span className="v2-card__body">
-                    <span className="v2-card__name">{g.name}</span>
-                    <span className="v2-card__text">{g.text}</span>
-                    <span className="v2-card__go">Consultar por WhatsApp →</span>
-                  </span>
-                </a>
-              </li>
-            ))
-          : list.map((p) => {
-              const photo = p.images.find((i) => i.src)
-              return (
-                <li key={p.slug} className="v2-card">
-                  <a href={v2Ficha(p.slug)}>
-                    <span className="v2-card__photo">
-                      {photo && (
-                        <img
-                          src={photo.src}
-                          srcSet={photo.srcSet}
-                          sizes={photo.srcSet && "(min-width: 1100px) 33vw, (min-width: 640px) 50vw, 100vw"}
-                          alt={photo.alt || `${p.kind} ${p.name}`}
-                          loading="lazy"
-                          decoding="async"
-                          {...imageDims(photo.src)}
-                        />
-                      )}
-                    </span>
-                    <span className="v2-card__body">
-                      <span className="v2-card__kind">{p.kind}</span>
-                      <span className="v2-card__name">{p.name}</span>
-                      <span className="v2-card__go">Ver ficha →</span>
-                    </span>
-                  </a>
-                </li>
-              )
-            })}
-      </ul>
+      {cat.slug === "generac" && (
+        <figure className="v2-banner">
+          <img
+            src={generacBanner.src}
+            srcSet={imageSrcSet(generacBanner.src)}
+            sizes="(min-width: 1400px) 1320px, 100vw"
+            alt={generacBanner.alt}
+            fetchPriority="high"
+            decoding="async"
+            {...imageDims(generacBanner.src)}
+          />
+          <div className="v2-banner__text">
+            <h2>{generacBanner.title}</h2>
+            <p>{generacBanner.text}</p>
+          </div>
+          <figcaption>
+            <a href={generacBanner.credit.href} target="_blank" rel="noreferrer">
+              {generacBanner.credit.label}
+            </a>
+          </figcaption>
+        </figure>
+      )}
+
+      {cat.slug === "generac" ? (
+        <ul className="v2-grid">
+          {generacLines.map((g) => (
+            <li key={g.slug} className="v2-card">
+              <a
+                href={whatsappLink(`Hola Edunor! Quiero consultar por generadores GENERAC ${g.name.toLowerCase()}.`)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="v2-card__photo">
+                  <img
+                    src={g.src}
+                    alt={g.alt}
+                    loading="lazy"
+                    decoding="async"
+                    {...imageDims(g.src)}
+                  />
+                </span>
+                <span className="v2-card__body">
+                  <span className="v2-card__name">{g.name}</span>
+                  <span className="v2-card__text">{g.text}</span>
+                  <span className="v2-card__go">Consultar por WhatsApp →</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ModelGrid list={list} />
+      )}
     </div>
   )
 }

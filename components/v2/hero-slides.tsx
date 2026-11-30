@@ -5,6 +5,9 @@
  * - Solas cada EVERY_MS. Se frenan con la pestaña oculta, con el mouse encima y con "reducir movimiento".
  * - A mano: deslizando con dos dedos en el trackpad (scroll horizontal), con un dedo en el celular, o con los puntos.
  *   Cada cambio a mano reinicia la cuenta, así la foto elegida no se va enseguida.
+ * - Carga: todas las fotos se piden de entrada (eager), antes que el resto de la página, que es lazy. La primera
+ *   va con prioridad alta (es el LCP y la página la precarga). La rotación automática espera a que la siguiente
+ *   haya terminado de bajar, así el fundido nunca cae en una foto vacía.
  */
 import { useCallback, useEffect, useRef, useState } from "react"
 
@@ -21,20 +24,30 @@ const SWIPE_MIN = 45
 export function HeroSlides({ slides, children }: { slides: Slide[]; children: React.ReactNode }) {
   const [at, setAt] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [loaded, setLoaded] = useState<boolean[]>(() => slides.map(() => false))
   const root = useRef<HTMLElement>(null)
+  const markLoaded = useCallback((n: number) => setLoaded((l) => (l[n] ? l : l.map((v, i) => v || i === n))), [])
   const count = slides.length
 
   const go = useCallback((dir: number) => setAt((n) => (n + dir + count) % count), [count])
 
   // Rotación automática; depende de `at` para que un cambio a mano reinicie la cuenta.
+  // Las que ya bajaron antes de hidratar no disparan onLoad: se marcan acá.
   useEffect(() => {
-    if (paused || count < 2) return
+    root.current?.querySelectorAll<HTMLImageElement>(".v2-hero__img").forEach((img, n) => {
+      if (img.complete && img.naturalWidth > 0) markLoaded(n)
+    })
+  }, [markLoaded])
+
+  const nextReady = loaded[(at + 1) % count] ?? false
+  useEffect(() => {
+    if (paused || count < 2 || !nextReady) return
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const id = window.setTimeout(() => {
       if (!document.hidden) go(1)
     }, EVERY_MS)
     return () => window.clearTimeout(id)
-  }, [at, paused, count, go])
+  }, [at, paused, count, go, nextReady])
 
   // Trackpad (dos dedos de costado) y dedo en pantallas táctiles.
   useEffect(() => {
@@ -103,8 +116,9 @@ export function HeroSlides({ slides, children }: { slides: Slide[]; children: Re
             sizes={s.srcSet && "100vw"}
             alt={n === at ? s.alt : ""}
             aria-hidden={n !== at || undefined}
-            fetchPriority={n === 0 ? "high" : "low"}
-            loading={n === 0 ? "eager" : "lazy"}
+            fetchPriority={n === 0 ? "high" : "auto"}
+            loading="eager"
+            onLoad={() => markLoaded(n)}
             decoding="async"
             draggable={false}
           />

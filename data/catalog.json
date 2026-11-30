@@ -2,12 +2,13 @@
   "source": "drive",
   "folderId": "17jFiWFdEk4QG6NqpGCMOKow9uKnT573V",
   "folderName": "CANESTRARI",
-  "syncedAt": "2026-11-27T20:11:53.266Z",
+  "syncedAt": "2026-11-30T12:11:30.571Z",
   "products": [
     {
       "slug": "polaris-pro-r-2026",
       "name": "Polaris Pro R 2026",
       "category": "cuatriciclos",
+      "brand": null,
       "folderId": "1huFPW0SMrUUFsNAFENqkN1lYsMWjdWiT",
       "description": null,
       "images": [],
@@ -28,6 +29,7 @@
       "slug": "polaris-rzr-pro-r-ultimate",
       "name": "Polaris RZR PRO R Ultimate",
       "category": "cuatriciclos",
+      "brand": null,
       "folderId": "1CPvsoDwCg8IBrSL-2h9ch4YCylaWEN_M",
       "description": null,
       "images": [
@@ -119,6 +121,7 @@
       "slug": "polaris-rzr-xp-1000-premium",
       "name": "Polaris RZR XP 1000 Premium",
       "category": "cuatriciclos",
+      "brand": null,
       "folderId": "1pXhrNDwpQs_l28pL3dwfXdKrEOtTft81",
       "description": null,
       "images": [
@@ -189,6 +192,7 @@
       "slug": "polaris-sportsman-xp-1000-hunt-edition",
       "name": "Polaris SPORTSMAN XP 1000 Hunt Edition",
       "category": "cuatriciclos",
+      "brand": null,
       "folderId": "1I1lhxySa2bHbAf_RwuD2hr5zty8_KaJ1",
       "description": null,
       "images": [
@@ -259,6 +263,7 @@
       "slug": "168",
       "name": "168",
       "category": "lanchas",
+      "brand": "Canestrari",
       "folderId": "1VE-i0JRjSX8F9wswYoXWDK0Mf1P_ZB8f",
       "description": "La Canestrari más compacta de la gama y la mejor forma de empezar. Liviana, fácil de manejar, de remolcar y de guardar, con la misma construcción que las lanchas grandes. Ideal para salir en familia por el día, pescar o hacer tus primeras horas al timón.",
       "images": [
@@ -329,6 +334,7 @@
       "slug": "178",
       "name": "178",
       "category": "lanchas",
+      "brand": "Canestrari",
       "folderId": "1ltT_KrorNQDPlr4ETXUUXWtG70ye-gMw",
       "description": "Un poco más de lancha sin perder agilidad. Open de uso diario, con cockpit amplio y solárium en proa, pensada para el río: paseo, esquí acuático y pesca en una sola lancha, sin complicaciones.",
       "images": [
@@ -399,6 +405,7 @@
       "slug": "208-df",
       "name": "208 DF",
       "category": "lanchas",
+      "brand": "Canestrari",
       "folderId": "1R-xXQkemo_OaPuANmHRIQ0N75Ca6rOFR",
       "description": "Open deportiva con motor dentro-fuera de borda: el motor va adentro y la popa queda libre para una plataforma de baño cómoda, ideal para subir del agua o largar el wakeboard. Silenciosa, estable y hecha para pasar el día entero a bordo.",
       "images": [
@@ -469,6 +476,7 @@
       "slug": "208-fb",
       "name": "208 FB",
       "category": "lanchas",
+      "brand": "Canestrari",
       "folderId": "1pPlRFMoNLzoZR8cJyHEfk82sKqrler2u",
       "description": "La 208 con motor fuera de borda: más lugar adentro, mantenimiento simple y la posibilidad de levantar el motor en aguas bajas. Una open noble y rendidora para paseos, esquí y salidas de pesca.",
       "images": [
@@ -539,6 +547,7 @@
       "slug": "225-crossover-df",
       "name": "225 CROSSOVER DF",
       "category": "lanchas",
+      "brand": "Canestrari",
       "folderId": "10VHwCWwiIUIIQZddNmUZhvVO7nHFiNXS",
       "description": "Lo mejor de dos mundos: el cockpit abierto de una open para disfrutar al sol y una cabina en proa para guardar el equipo o resguardarte. Con motor dentro-fuera de borda, popa despejada y plataforma de baño para el día en la isla.",
       "images": [
@@ -609,6 +618,7 @@
       "slug": "225-crossover-fb",
       "name": "225 CROSSOVER FB",
       "category": "lanchas",
+      "brand": "Canestrari",
       "folderId": "1o6196eOcxGe6r9wbUn00ee7rX9QW0nZP",
       "description": "La Crossover con motor fuera de borda: todo el cockpit a tu disposición, cabina en proa para guardar y descansar, y el mantenimiento sencillo de un fuera de borda. Versátil y práctica para cualquier plan en el agua.",
       "images": [
@@ -679,6 +689,7 @@
       "slug": "225-cuddy-df",
       "name": "225 CUDDY DF",
       "category": "lanchas",
+      "brand": "Canestrari",
       "folderId": "1BLdDzI7Y8VRUKc0PBCkYmTlh-rQXVFr1",
       "description": "Cuddy con cabina cerrada en proa para resguardarte del sol o del viento, cambiarte o dormir una siesta a bordo. Motor dentro-fuera de borda, plataforma de baño en popa y un andar suave y estable para salidas largas en familia.",
       "images": [
@@ -749,6 +760,7 @@
       "slug": "225-cuddy-fb",
       "name": "225 CUDDY FB",
       "category": "lanchas",
+      "brand": "Canestrari",
       "folderId": "1RjAH7YWUQa-mh1gfHdosnEuo6JETrk14",
       "description": "La 225 Cuddy con motor fuera de borda: cabina cerrada en proa, cockpit cómodo para varios pasajeros y el mantenimiento simple de un fuera de borda. Una lancha completa para paseos y fines de semana.",
       "images": [
@@ -819,6 +831,7 @@
       "slug": "245-df",
       "name": "245 DF",
       "category": "lanchas",
+      "brand": "Canestrari",
       "folderId": "1OvNLOeDhvC3ZN10aSBi-H4coGaInQ_Li",
       "description": "Casco amplio, cabina equipada en proa y un cockpit preparado para recibir amigos. El motor dentro-fuera de borda le da un andar silencioso y deja la popa libre para una gran plataforma de baño. Para los que pasan el fin de semana en el agua.",
       "images": [
@@ -889,6 +902,7 @@
       "slug": "245-fb",
       "name": "245 FB",
       "category": "lanchas",
+      "brand": "Canestrari",
       "folderId": "1HLapmqBkjz89GOEAvvRKP1n73h9gvk7w",
       "description": "La 245 con motor fuera de borda: el mismo casco amplio y la misma cabina, con más lugar libre en el cockpit y la practicidad de un fuera de borda. Una lancha cómoda para recorrer el Delta y pasar días largos a bordo.",
       "images": [
@@ -959,6 +973,7 @@
       "slug": "280-df",
       "name": "280 DF",
       "category": "lanchas",
+      "brand": "Canestrari",
       "folderId": "1ZCGEhuf3_BLBf7bUyJK6e0r8u8i-MVu3",
       "description": "Para navegar con todo el confort: cabina amplia, cockpit social con solárium y motor dentro-fuera de borda con plataforma de baño integrada. Pensada para escapadas de varios días.",
       "images": [
@@ -1029,6 +1044,7 @@
       "slug": "280-fb",
       "name": "280 FB",
       "category": "lanchas",
+      "brand": "Canestrari",
       "folderId": "1rXYoFzTRfMnXiHQ5Whddf6OAAIpzcsgR",
       "description": "La 280 con motor fuera de borda: gran capacidad, mantenimiento simple y más espacio libre en popa. Cabina amplia, cockpit social y la presencia de una lancha grande en cada salida.",
       "images": [
@@ -1099,6 +1115,7 @@
       "slug": "285-df",
       "name": "285 DF",
       "category": "lanchas",
+      "brand": "Canestrari",
       "folderId": "1iGSekDkAUGW5Ku8pf3ibyR409uHlXgYj",
       "description": "Diseño moderno de líneas deportivas. Cabina luminosa para descansar, cockpit amplio con solárium y motor dentro-fuera de borda para un andar suave y silencioso.",
       "images": [
@@ -1169,6 +1186,7 @@
       "slug": "285-fb",
       "name": "285 FB",
       "category": "lanchas",
+      "brand": "Canestrari",
       "folderId": "12mvNIo_Fqt9vepCyWk0MOUMakfJIZrZ4",
       "description": "La 285 con motor fuera de borda: deportiva, ágil y con un cockpit enorme para disfrutar con amigos. Cabina cómoda en proa, solárium y toda la versatilidad de un fuera de borda.",
       "images": [
@@ -1239,6 +1257,7 @@
       "slug": "348",
       "name": "348",
       "category": "lanchas",
+      "brand": "Canestrari",
       "folderId": "1mY2oCjoJRq6hEzqulOzwVbTkGuyNSRaA",
       "description": "La lancha más grande de la gama Canestrari. Techo rígido, doble motor fuera de borda y una cabina completa con cama, baño y cocina con heladera para quedarte a dormir a bordo. Solárium de proa, cockpit para recibir y terminaciones de primera: para los que no quieren resignar nada.",
       "images": [

@@ -377,6 +377,17 @@ html:has(.v2) { font-size: 110%; }
 .v2-catpage__head { margin-bottom: clamp(24px, 4vw, 40px); }
 .v2-catpage__head p { color: #2b2b2f; max-width: 64ch; }
 
+.v2-banner { position: relative; margin: 0 0 clamp(28px, 4vw, 48px); border-radius: var(--v2-radius); overflow: hidden; background: var(--v2-surface); }
+.v2-banner img { display: block; width: 100%; height: clamp(320px, 42vw, 520px) !important; object-fit: cover; }
+.v2-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.25) 60%, rgba(0, 0, 0, 0)); pointer-events: none; }
+.v2-banner__text { position: absolute; z-index: 1; left: clamp(20px, 4vw, 56px); right: clamp(20px, 4vw, 56px); bottom: clamp(36px, 5vw, 64px); max-width: 560px; color: #fff; }
+.v2-banner__text h2 { margin: 0 0 12px; font-style: italic; font-weight: 900; text-transform: uppercase; font-size: clamp(1.6rem, 3.4vw, 2.6rem); line-height: 1.05; }
+.v2-banner__text p { margin: 0; font-size: clamp(0.98rem, 1.4vw, 1.1rem); color: rgba(255, 255, 255, 0.92); }
+.v2-banner figcaption { position: absolute; z-index: 1; right: 12px; bottom: 8px; font-size: 0.7rem; }
+.v2-banner figcaption a { color: rgba(255, 255, 255, 0.75); text-decoration: none; }
+@media (max-width: 640px) {
+  .v2-banner::after { background: linear-gradient(0deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.1) 75%); }
+}
 .v2-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: clamp(16px, 2.4vw, 28px); }
 .v2-card a { display: flex; flex-direction: column; height: 100%; text-decoration: none; border: 1px solid var(--v2-line); border-radius: var(--v2-radius); overflow: hidden; transition: box-shadow 200ms, transform 200ms; }
 .v2-card a:hover { box-shadow: 0 14px 34px rgba(0, 0, 0, 0.1); transform: translateY(-2px); }
@@ -429,6 +440,9 @@ html:has(.v2) { font-size: 110%; }
 }
 
 /* ── Índice de modelos ── */
+.v2-brand + .v2-brand { margin-top: clamp(40px, 6vw, 72px); }
+.v2-brand__head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 clamp(16px, 2.4vw, 24px); padding-bottom: 10px; border-bottom: 1px solid var(--v2-line); font-style: italic; font-weight: 900; text-transform: uppercase; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.1; }
+.v2-brand__head span { font-family: var(--f-sans); font-style: normal; font-stretch: var(--w-label); font-weight: 600; letter-spacing: 0.06em; font-size: 0.8rem; color: var(--v2-soft); }
 .v2-models-line + .v2-models-line { margin-top: clamp(56px, 8vw, 96px); }
 
 /* ── Ficha de modelo ──

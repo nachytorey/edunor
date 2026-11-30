@@ -74,8 +74,12 @@ export function organizationJsonLd() {
   }
 }
 
-/** Marca del modelo cuando su nombre arranca con una de las que representa Edunor ("Polaris RZR…" → Polaris). */
+/**
+ * Marca del modelo: la carpeta de marca en Drive; si no hay, cuando su nombre arranca con una
+ * de las que representa Edunor ("Polaris RZR…" → Polaris).
+ */
 function brandOf(product: CatalogProduct) {
+  if (product.brand) return product.brand
   const names = [...new Set(brands.flatMap((b) => b.names))]
   const hit = names.find((n) => product.name.toLowerCase().startsWith(n.toLowerCase()))
   if (hit) return hit
