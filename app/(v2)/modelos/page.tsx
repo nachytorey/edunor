@@ -10,25 +10,11 @@ import { shareMeta } from "@/lib/site"
 const title = "Modelos | Edunor Náutica"
 const description = "Todos los modelos de lanchas y Polaris de Edunor Náutica, con fotos y consulta directa."
 
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  ...shareMeta({ title, description, path: "/modelos" }),
-}
+export const metadata: Metadata = { title: { absolute: title }, description, ...shareMeta({ title, description, path: "/modelos" }) }
 
 const LINES = [
-  {
-    slug: "embarcaciones",
-    kicker: "Embarcaciones",
-    title: "Lanchas",
-    list: lanchas,
-  },
-  {
-    slug: "polaris",
-    kicker: "Polaris",
-    title: "Cuatriciclos y UTV",
-    list: cuatriciclos,
-  },
+  { slug: "embarcaciones", kicker: "Embarcaciones", title: "Lanchas", list: lanchas },
+  { slug: "polaris", kicker: "Polaris", title: "Cuatriciclos y UTV", list: cuatriciclos },
 ]
 
 export default function V2ModelosPage() {

@@ -9,17 +9,21 @@ import { imageSrcSet } from "@/lib/image-dims"
 /** Ficha de un modelo (lanchas y Polaris). */
 export const v2Ficha = (slug: string) => `/modelos/${slug}`
 
-/** Fotos que rotan en el hero. La primera es la imagen LCP: tiene que ser la mejor. */
+/**
+ * Fotos que rotan en el hero: solo lanchas del catálogo (portada de cada modelo), al menos 5.
+ * La primera es la imagen LCP: tiene que ser la mejor. Si un modelo deja de estar en Drive, se completa
+ * con las portadas de las demás lanchas hasta llegar a HERO_MIN.
+ */
 const cover = (p: CatalogProduct | undefined) => p?.images.find((i) => i.src && !i.video)
 const pick = (list: CatalogProduct[], slug: string) => cover(list.find((p) => p.slug === slug))
 
-export const heroSlides = [
-  pick(lanchas, "245-df"),
-  pick(cuatriciclos, "polaris-rzr-xp-1000-premium"),
-  pick(lanchas, "285-fb"),
-  pick(lanchas, "348"),
-]
+const HERO_PICKS = ["245-df", "285-df", "208-df", "280-df", "348", "285-fb"]
+const HERO_MIN = 5
+const heroPicked = HERO_PICKS.map((slug) => pick(lanchas, slug))
+const heroFill = lanchas.filter((p) => !HERO_PICKS.includes(p.slug)).map(cover)
+export const heroSlides = [...heroPicked, ...heroFill]
   .filter((s): s is { src: string; alt: string } => Boolean(s?.src))
+  .slice(0, Math.max(HERO_MIN, heroPicked.filter(Boolean).length))
   .map((s) => ({ src: s.src, alt: s.alt, srcSet: imageSrcSet(s.src) }))
 
 /**
@@ -54,16 +58,29 @@ export const categories: { slug: CategorySlug; label: string; title: string; int
     label: "Generac",
     title: "Generadores GENERAC",
     intro: "Representantes oficiales de GENERAC. Portátiles, residenciales que arrancan solos cuando se corta la luz e industriales. Te asesoramos y lo instalamos.",
-    image: { src: "/palatine/generac/instalados.jpg", alt: "Generador GENERAC instalado junto a una casa" },
+    image: { src: "/palatine/generac/residencial-casa.jpg", alt: "Generador GENERAC Guardian instalado junto a una casa, al anochecer" },
   },
 ]
 export const getCategory = (slug: string) => categories.find((c) => c.slug === slug)
 
 /** Líneas de generadores (la web anterior no tenía fichas técnicas: solo nombre, foto y consulta). */
+/**
+ * Foto de arriba de /generac: un barrio cerrado real de Canning, visto desde el avión.
+ * Wikimedia Commons, CC BY 2.0: la licencia pide el crédito, que va debajo de la foto.
+ */
+export const generacBanner = {
+  src: "/palatine/generac/barrio-canning.jpg",
+  alt: "Vista aérea de un barrio cerrado en Canning, con casas, piletas y mucho verde",
+  title: "Que el próximo corte de luz no se note en tu casa",
+  text: "Instalamos generadores GENERAC Guardian en casas de Canning y toda la zona sur: arrancan solos a los segundos de cortarse la luz y se apagan cuando vuelve.",
+  credit: { label: "Foto: Alex Steffler, CC BY 2.0", href: "https://commons.wikimedia.org/wiki/File:Gated_community_near_Ezeiza.jpg" },
+}
+
+/** Fotos oficiales de generac.com (recortadas sin los textos en inglés; la industrial es el render del SD300 sobre fondo). */
 export const generacLines = [
-  { slug: "portatiles", name: "Portátiles", text: "Para el campo, la obra o el fin de semana. Livianos y listos para usar.", src: "/palatine/generac/portatiles.jpg" },
-  { slug: "residenciales", name: "Residenciales", text: "Guardian y Protector: se instalan fijos y arrancan solos cuando se corta la luz.", src: "/palatine/generac/residenciales.jpg" },
-  { slug: "industriales", name: "Industriales", text: "Alta potencia para comercios, industrias y edificios.", src: "/palatine/generac/industriales.jpg" },
+  { slug: "portatiles", name: "Portátiles", text: "Para el campo, la obra o el fin de semana. Livianos y listos para usar.", src: "/palatine/generac/portatil-casa-rodante.jpg", alt: "Generador portátil GENERAC GP3300i junto a una casa rodante" },
+  { slug: "residenciales", name: "Residenciales", text: "Guardian y Protector: se instalan fijos y arrancan solos cuando se corta la luz.", src: "/palatine/generac/residencial-casa.jpg", alt: "Generador GENERAC Guardian instalado junto a una casa" },
+  { slug: "industriales", name: "Industriales", text: "Alta potencia para comercios, industrias y edificios.", src: "/palatine/generac/industrial-sd.jpg", alt: "Generador industrial diésel GENERAC" },
 ]
 
 /**

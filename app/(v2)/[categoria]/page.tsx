@@ -7,10 +7,10 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { SectionTitle } from "@/components/v2/chrome"
 import { cuatriciclos, lanchas, type CatalogProduct } from "@/lib/catalog"
-import { imageDims } from "@/lib/image-dims"
+import { imageDims, imageSrcSet } from "@/lib/image-dims"
 import { ModelGrid } from "@/components/v2/model-grid"
 import { shareMeta, whatsappLink } from "@/lib/site"
-import { categories, generacLines, getCategory } from "@/lib/v2"
+import { categories, generacBanner, generacLines, getCategory } from "@/lib/v2"
 
 type Props = { params: Promise<{ categoria: string }> }
 
@@ -49,6 +49,29 @@ export default async function V2CategoryPage({ params }: Props) {
         <p>{cat.intro}</p>
       </header>
 
+      {cat.slug === "generac" && (
+        <figure className="v2-banner">
+          <img
+            src={generacBanner.src}
+            srcSet={imageSrcSet(generacBanner.src)}
+            sizes="(min-width: 1400px) 1320px, 100vw"
+            alt={generacBanner.alt}
+            fetchPriority="high"
+            decoding="async"
+            {...imageDims(generacBanner.src)}
+          />
+          <div className="v2-banner__text">
+            <h2>{generacBanner.title}</h2>
+            <p>{generacBanner.text}</p>
+          </div>
+          <figcaption>
+            <a href={generacBanner.credit.href} target="_blank" rel="noreferrer">
+              {generacBanner.credit.label}
+            </a>
+          </figcaption>
+        </figure>
+      )}
+
       {cat.slug === "generac" ? (
         <ul className="v2-grid">
           {generacLines.map((g) => (
@@ -61,7 +84,7 @@ export default async function V2CategoryPage({ params }: Props) {
                 <span className="v2-card__photo">
                   <img
                     src={g.src}
-                    alt={`Generador GENERAC ${g.name.toLowerCase()}`}
+                    alt={g.alt}
                     loading="lazy"
                     decoding="async"
                     {...imageDims(g.src)}
