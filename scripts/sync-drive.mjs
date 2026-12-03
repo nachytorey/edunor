@@ -11,7 +11,8 @@
  *      cualquiera de sus carpetas madre. Estructura de Drive:
  *        CANESTRARI/LANCHAS/CATALOGO/<marca>/<modelo>/…  → lanchas
  *        CANESTRARI/LANCHAS/PUBLICIDAD/<pieza>/…         → publicidad (no son modelos)
- *        CANESTRARI/CUATRI/<marca>/<modelo>/…            → cuatriciclos
+ *        CANESTRARI/CUATRI/<marca>/<modelo>/…            → cuatriciclos (hoy: CUATRI/POLARIS/…)
+ *        CANESTRARI/CUATRI/PUBLICIDAD/<pieza>/…          → publicidad de cuatris y UTV
  *      La carpeta de marca es opcional: un modelo colgado directo de la categoría también vale
  *      (queda sin marca). La marca es la carpeta madre del modelo cuando no es de categoría.
  *      Una carpeta llamada PUBLICIDAD (o Promo, Marketing, Landing, Redes) no genera modelos:
@@ -51,7 +52,7 @@
  */
 
 import { createSign } from "node:crypto"
-import { mkdir, readFile, readdir, writeFile, rm } from "node:fs/promises"
+import { copyFile, mkdir, readFile, readdir, writeFile, rm } from "node:fs/promises"
 import { existsSync } from "node:fs"
 import { ensureVariants, optimizeImage, VARIANT_RE, writeVariants } from "./optimize-images.mjs"
 import path from "node:path"
@@ -508,11 +509,25 @@ export async function sync({ env = process.env, dryRun = false, log = console.lo
   async function syncMedia(p, base) {
     const dir = path.join(ROOT, "public", base, p.slug)
     await mkdir(dir, { recursive: true })
+    // Si el modelo cambió de slug (se renombró la carpeta en Drive), lo reutilizado sigue en la
+    // carpeta vieja, que el barrido del final borra: se copia a la nueva, con sus variantes WebP.
+    const here = `/${base}/${p.slug}/`
+    const relocate = async (src) => {
+      if (!src || src.startsWith(here)) return src
+      const from = path.join(ROOT, "public", src)
+      const name = path.basename(src)
+      const stem = name.replace(/\.[^.]+$/, "")
+      await copyFile(from, path.join(dir, name))
+      for (const f of await readdir(path.dirname(from))) {
+        if (f.match(VARIANT_RE)?.[1] === stem) await copyFile(path.join(path.dirname(from), f), path.join(dir, f))
+      }
+      return here + name
+    }
     const images = []
     for (const [i, file] of p.images.slice(0, maxImages).entries()) {
       const prev = prevImages.get(file.id)
       const reuse = isFresh(prev, file, prev?.src)
-      let src = prev?.src
+      let src = reuse ? await relocate(prev.src) : prev?.src
       if (!reuse) {
         const { bytes, ext } = await drive.download(file)
         // Nombre por ID de Drive: estable aunque cambie el orden (no pisa fotos reutilizadas).
@@ -539,7 +554,10 @@ export async function sync({ env = process.env, dryRun = false, log = console.lo
     for (const file of p.videos.slice(0, maxVideos)) {
       const prev = prevVideos.get(file.id)
       let { src, poster } = prev ?? {}
-      if (!isFresh(prev, file, src, ...(poster ? [poster] : []))) {
+      if (isFresh(prev, file, src, ...(poster ? [poster] : []))) {
+        src = await relocate(src)
+        poster = await relocate(poster)
+      } else {
         const { bytes, ext } = await drive.downloadVideo(file)
         await writeFile(path.join(dir, `${file.id}.${ext}`), bytes)
         src = `/${base}/${p.slug}/${file.id}.${ext}`

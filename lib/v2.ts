@@ -51,7 +51,7 @@ export const categories: { slug: CategorySlug; label: string; title: string; int
     label: "Polaris",
     title: "Cuatriciclos y UTV Polaris",
     intro: "Toda la línea de cuatriciclos y UTV Polaris, para el campo, la arena y el trabajo. Con service oficial y repuestos originales.",
-    image: { src: pick(cuatriciclos, "polaris-rzr-xp-1000-premium")?.src ?? "", alt: "UTV Polaris RZR XP 1000" },
+    image: { src: pick(cuatriciclos, "rzr-xp-1000-premium")?.src ?? "", alt: "UTV Polaris RZR XP 1000" },
   },
   {
     slug: "generac",

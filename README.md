@@ -56,9 +56,15 @@ CANESTRARI/                      ← carpeta raíz (DRIVE_FOLDER_ID)
 │       ├── Polaris RZR 200/     ← una pieza = una subcarpeta (o un archivo suelto)
 │       └── reel-verano.mp4
 └── CUATRI/
-    ├── Polaris RZR XP 1000 Premium/
-    └── Polaris Pro R 2026/
+    ├── POLARIS/                 ← carpeta de marca (igual que en lanchas)
+    │   ├── Polaris RZR XP 1000 Premium/
+    │   └── Polaris Pro R 2026/
+    └── PUBLICIDAD/              ← piezas de cuatris y UTV para la portada
 ```
+
+Carpeta raíz en Drive: https://drive.google.com/drive/folders/17jFiWFdEk4QG6NqpGCMOKow9uKnT573V. Todo el material del catálogo se guarda ahí.
+
+**Marca**: la carpeta entre la categoría y el modelo (`LANCHAS/CATALOGO/<MARCA>/`, `CUATRI/<MARCA>/`) es la marca del modelo. La web agrupa los modelos por marca en su página de categoría. Un modelo colgado directo de la categoría queda sin marca.
 
 Reglas que aplica el script:
 
