@@ -24,6 +24,13 @@ const nextConfig = {
       { source: "/v2/:categoria(embarcaciones|polaris|generac)", destination: "/:categoria", permanent: true },
       /* Sitio viejo en PHP: Google y links compartidos todavía apuntan a /web-nuevo/home.php y demás páginas. */
       { source: "/web-nuevo/:path*", destination: "/", permanent: true },
+      /* 03/12/2026: los cuatris pasaron a CUATRI/POLARIS/<modelo> en Drive y sus carpetas perdieron el "Polaris"
+         del nombre (la marca ahora es la carpeta), así que cambió el slug. Los links viejos van a la ficha nueva. */
+      {
+        source: "/modelos/polaris-:slug(pro-r-2026|rzr-pro-r-ultimate|rzr-xp-1000-premium|sportsman-xp-1000-hunt-edition)",
+        destination: "/modelos/:slug",
+        permanent: true,
+      },
     ]
   },
   async headers() {
